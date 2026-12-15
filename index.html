@@ -1,1 +1,101 @@
 <!DOCTYPE html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CashPoa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f9;color:#172033}
+header{background:#075e46;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+main{padding:18px;max-width:600px;margin:auto}
+.balance{background:#075e46;color:white;padding:22px;border-radius:16px;margin-top:10px}
+.balance h2{font-size:30px;margin:10px 0}
+.card{background:white;padding:18px;border-radius:14px;margin:15px 0;box-shadow:0 2px 8px #0000000c}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{background:#087b55;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold}
+button:disabled{background:#999}
+input{padding:13px;width:100%;border:1px solid #ddd;border-radius:8px;margin:8px 0}
+.small{color:#657084;font-size:13px}
+nav{display:flex;justify-content:space-around;background:white;padding:16px;position:sticky;bottom:0}
+</style>
+</head>
+<body>
+<header>
+<h1>CashPoa</h1>
+<p>Complete tasks. Grow your earnings.</p>
+</header>
+<main>
+<div class="balance">
+<p>YOUR DEMO BALANCE</p>
+<h2 id="balance">KSh 0</h2>
+<p>Demo display only</p>
+</div>
+
+<div class="card">
+<h3>Welcome to CashPoa!</h3>
+<p>Find tasks and learn how to earn.</p>
+</div>
+
+<h3>Available Tasks</h3>
+
+<div class="card task">
+<div>
+<strong>Daily Check-in</strong>
+<p class="small">Visit the dashboard</p>
+</div>
+<button onclick="completeTask(this,10)">Start</button>
+</div>
+
+<div class="card task">
+<div>
+<strong>Read an Article</strong>
+<p class="small">Read an article</p>
+</div>
+<button onclick="completeTask(this,20)">Start</button>
+</div>
+
+<div class="card task task">
+<div>
+<strong>Share CashPoa</strong>
+<p class="small">Share with a friend</p>
+</div>
+<button onclick="completeTask(this,15)">Start</button>
+</div>
+
+<div class="card">
+<h3>Withdraw Earnings</h3>
+<p class="small">M-Pesa withdrawals will be available after a real payment system is connected.</p>
+<input id="phone" placeholder="M-Pesa phone number">
+<button onclick="alert('Withdrawal is not yet activated. No money has been sent.')">Request Withdrawal</button>
+</div>
+
+<div class="card">
+<h3>Account</h3>
+<p>CashPoa Member</p>
+<p class="small">Welcome to CashPoa.</p>
+</div>
+</main>
+
+<nav>
+<span>🏠 Home</span>
+<span>📋 Tasks</span>
+<span>💰 Earnings</span>
+<span>👤 Account</span>
+</nav>
+
+<script>
+let balance=0;
+function completeTask(button,amount){
+if(button.disabled)return;
+alert("Demo task completed. This is not real money.");
+button.disabled=true;
+button.innerText="Completed";
+}
+</script>
+</body>
+</html>
